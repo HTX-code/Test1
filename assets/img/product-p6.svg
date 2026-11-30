@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <rect width="500" height="500" fill="#f1f5f9" rx="22"/>
+  <circle cx="250" cy="200" r="70" fill="#d97706" opacity="0.15"/>
+  <rect x="150" y="300" width="200" height="50" fill="#e2e8f0" rx="10"/>
+  <text x="250" y="190" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#d97706" text-anchor="middle">КРУАССАН</text>
+  <text x="250" y="230" font-family="Inter, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">Круассан с маслом 80 г</text>
+</svg>

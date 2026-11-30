@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f1f5f9" rx="22"/>
+  <circle cx="200" cy="160" r="48" fill="#64748b" opacity="0.12"/>
+  <rect x="120" y="240" width="160" height="40" fill="#e2e8f0" rx="8"/>
+  <text x="200" y="150" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#64748b" text-anchor="middle">NEWS</text>
+</svg>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель | BRAND</title>
+  <meta name="description" content="Кабинет управления сайтом продуктового бренда.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <div class="login-screen" id="login-screen" hidden>
+    <form class="login-card" id="login-form" novalidate autocomplete="current-password">
+      <div class="login-logo">BRAND <span>Admin</span></div>
+      <h1>Вход в редакцию</h1>
+      <div class="form-group">
+        <label for="login-password">Пароль</label>
+        <input type="password" id="login-password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Войти</button>
+      <p class="login-error" id="login-error" role="alert"></p>
+    </form>
+  </div>
+
+  <div class="admin-wrap" id="admin-app" hidden>
+    <aside class="admin-sidebar">
+      <div class="admin-brand">BRAND <span>Admin</span></div>
+      <nav class="admin-nav">
+        <a href="#" class="active" data-section="dashboard">Дашборд</a>
+        <a href="#" data-section="pages">Страницы</a>
+        <a href="#" data-section="products">Продукция</a>
+        <a href="#" data-section="lines">Линейки</a>
+        <a href="#" data-section="recipes">Рецепты</a>
+        <a href="#" data-section="news">Новости</a>
+        <a href="#" data-section="content">Контент блоков</a>
+        <a href="#" data-section="appearance">Оформление</a>
+        <a href="#" data-section="settings">Настройки</a>
+        <a href="#" data-section="messages">Сообщения <span class="nav-badge" id="messages-badge" hidden>0</span></a>
+      </nav>
+      <div class="admin-logout">
+        <a href="../index.html" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button type="button" class="link-button" id="logout-btn">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <h1 class="admin-title" id="admin-section-title">Дашборд</h1>
+          <p class="admin-sub" id="admin-status">Загрузка данных…</p>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline" id="reload-btn">Обновить из БД</button>
+        </div>
+      </header>
+
+      <!-- Дашборд -->
+      <section class="admin-panel" id="admin-dashboard">
+        <div class="admin-stats">
+          <div class="stat-card"><div class="stat-value" id="stat-products">0</div><div class="stat-label">Товаров в каталоге</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-lines">0</div><div class="stat-label">Линейки продукции</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-recipes">0</div><div class="stat-label">Рецептов</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-news">0</div><div class="stat-label">Новостей</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-pages">0</div><div class="stat-label">Страниц</div></div>
+          <div class="stat-card"><div class="stat-value" id="stat-messages">0</div><div class="stat-label">Новых сообщений</div></div>
+        </div>
+        <div class="admin-quick">
+          <h3>Быстрые действия</h3>
+          <div class="quick-grid">
+            <button class="btn btn-primary" data-goto="products" data-action="new-product">+ Продукт</button>
+            <button class="btn btn-outline" data-goto="recipes" data-action="new-recipe">+ Рецепт</button>
+            <button class="btn btn-outline" data-goto="news" data-action="new-news">+ Новость</button>
+            <button class="btn btn-outline" data-goto="pages" data-action="new-page">+ Страница</button>
+            <button class="btn btn-outline" data-goto="settings">Настройки сайта</button>
+            <button class="btn btn-outline" data-goto="appearance">Оформление</button>
+            <button class="btn btn-outline" data-goto="messages">Сообщения</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Страницы -->
+      <section class="admin-panel hidden" id="admin-pages">
+        <div class="admin-toolbar">
+          <h2>Страницы сайта</h2>
+          <button class="btn btn-primary" data-action="new-page">+ Добавить страницу</button>
+        </div>
+        <div class="admin-hint">Пункты меню, заголовки, SEO-мета и содержимое статических страниц управляются здесь. Новые страницы открываются по адресу <code>page.html?slug=…</code>.</div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Название</th><th>Пункт меню</th><th>Путь</th><th>В меню</th><th>Статус</th><th>Действия</th></tr></thead>
+            <tbody id="pages-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Продукция -->
+      <section class="admin-panel hidden" id="admin-products">
+        <div class="admin-toolbar">
+          <h2>Продукция</h2>
+          <button class="btn btn-primary" data-action="new-product">+ Добавить продукт</button>
+        </div>
+        <div class="admin-hint">Поля «Изображение», «Новинка», «Популярное» и «Публикация» показываются на сайте в карточке товара и в блоке «Популярные продукты».</div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Название</th><th>Линейка</th><th>Цена</th><th>Популярный</th><th>Публикация</th><th>Действия</th></tr></thead>
+            <tbody id="products-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Линейки -->
+      <section class="admin-panel hidden" id="admin-lines">
+        <div class="admin-toolbar">
+          <h2>Линейки продукции</h2>
+          <button class="btn btn-primary" data-action="new-line">+ Добавить линейку</button>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Название</th><th>Подпись фильтра</th><th>Товаров</th><th>Публикация</th><th>Действия</th></tr></thead>
+            <tbody id="lines-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Рецепты -->
+      <section class="admin-panel hidden" id="admin-recipes">
+        <div class="admin-toolbar">
+          <h2>Рецепты</h2>
+          <button class="btn btn-primary" data-action="new-recipe">+ Добавить рецепт</button>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Название</th><th>Время</th><th>Сложность</th><th>Публикация</th><th>Действия</th></tr></thead>
+            <tbody id="recipes-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Новости -->
+      <section class="admin-panel hidden" id="admin-news">
+        <div class="admin-toolbar">
+          <h2>Новости</h2>
+          <button class="btn btn-primary" data-action="new-news">+ Добавить новость</button>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead><tr><th>Заголовок</th><th>Дата</th><th>Публикация</th><th>Действия</th></tr></thead>
+            <tbody id="news-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Контент блоков -->
+      <section class="admin-panel hidden" id="admin-content">
+        <div class="admin-toolbar">
+          <h2>Контент блоков</h2>
+          <span class="admin-muted">Hero, «О бренде», заголовки секций, счётчики, история, качество и преимущества</span>
+        </div>
+
+        <form class="admin-form" novalidate id="hero-form" data-form="hero">
+          <h3 class="form-section-title">Главный экран</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Надзаголовок (kicker)</span><input type="text" name="kicker"></label>
+            <label class="form-group"><span>Заголовок — начало</span><input type="text" name="titleBefore"></label>
+            <label class="form-group"><span>Заголовок — выделение</span><input type="text" name="titleHighlight"></label>
+            <label class="form-group"><span>Заголовок — окончание</span><input type="text" name="titleAfter"></label>
+          </div>
+          <label class="form-group"><span>Текст</span><textarea name="text" rows="3"></textarea></label>
+          <div class="form-grid">
+            <label class="form-group"><span>Бейдж — заголовок</span><input type="text" name="badgeTitle"></label>
+            <label class="form-group"><span>Бейдж — подпись</span><input type="text" name="badgeSubtitle"></label>
+            <label class="form-group"><span>Кнопка 1 — текст</span><input type="text" name="primaryLabel"></label>
+            <label class="form-group"><span>Кнопка 1 — ссылка</span><input type="text" name="primaryHref"></label>
+            <label class="form-group"><span>Кнопка 2 — текст</span><input type="text" name="secondaryLabel"></label>
+            <label class="form-group"><span>Кнопка 2 — ссылка</span><input type="text" name="secondaryHref"></label>
+          </div>
+          <div class="form-group image-field" data-image-field="hero.image">
+            <span>Изображение hero</span>
+            <div class="image-row">
+              <input type="text" name="image" placeholder="assets/img/hero-pack.svg">
+              <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="hero.image" hidden></label>
+            </div>
+            <img class="image-preview" data-preview="hero.image" alt="">
+          </div>
+          <label class="form-group"><span>Alt-текст изображения (поддерживает {brand})</span><input type="text" name="imageAlt"></label>
+        </form>
+
+        <form class="admin-form" novalidate id="about-form" data-form="about">
+          <h3 class="form-section-title">Блок «О бренде»</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Надзаголовок</span><input type="text" name="kicker"></label>
+            <label class="form-group"><span>Заголовок</span><input type="text" name="title"></label>
+          </div>
+          <label class="form-group"><span>Текст</span><textarea name="text" rows="3"></textarea></label>
+          <div class="form-group image-field" data-image-field="about.image">
+            <span>Изображение</span>
+            <div class="image-row">
+              <input type="text" name="image">
+              <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="about.image" hidden></label>
+            </div>
+            <img class="image-preview" data-preview="about.image" alt="">
+          </div>
+          <label class="form-group"><span>Alt-текст</span><input type="text" name="imageAlt"></label>
+          <h4 class="form-section-subtitle">Карточки преимуществ</h4>
+          <div class="repeatable" id="about-cards-editor" data-repeat="about.cards"></div>
+          <button type="button" class="btn btn-outline btn-small" data-add="about.cards">+ Добавить карточку</button>
+        </form>
+
+        <form class="admin-form" novalidate id="sections-form" data-form="sections">
+          <h3 class="form-section-title">Заголовки секций главной</h3>
+          <div id="sections-editor"></div>
+        </form>
+
+        <form class="admin-form" novalidate id="stats-form" data-form="stats">
+          <h3 class="form-section-title">Счётчики (цифры на главной)</h3>
+          <div class="repeatable" id="stats-editor" data-repeat="stats"></div>
+          <button type="button" class="btn btn-outline btn-small" data-add="stats">+ Добавить счётчик</button>
+        </form>
+
+        <form class="admin-form" novalidate id="history-form" data-form="history">
+          <h3 class="form-section-title">История бренда (страница «О бренде»)</h3>
+          <label class="form-group"><span>Заголовок</span><input type="text" name="title"></label>
+          <label class="form-group"><span>Вступительный текст</span><textarea name="lead" rows="3"></textarea></label>
+          <div class="form-group image-field" data-image-field="history.image">
+            <span>Изображение</span>
+            <div class="image-row">
+              <input type="text" name="image">
+              <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="history.image" hidden></label>
+            </div>
+            <img class="image-preview" data-preview="history.image" alt="">
+          </div>
+          <label class="form-group"><span>Alt-текст</span><input type="text" name="imageAlt"></label>
+          <h4 class="form-section-subtitle">Таймлайн</h4>
+          <div class="repeatable" id="timeline-editor" data-repeat="timeline"></div>
+          <button type="button" class="btn btn-outline btn-small" data-add="timeline">+ Добавить событие</button>
+        </form>
+
+        <form class="admin-form" novalidate id="quality-form" data-form="qualitySection">
+          <h3 class="form-section-title">Секция «Стандарты качества»</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Надзаголовок</span><input type="text" name="kicker"></label>
+            <label class="form-group"><span>Заголовок</span><input type="text" name="title"></label>
+          </div>
+          <label class="form-group"><span>Подзаголовок</span><textarea name="subtitle" rows="2"></textarea></label>
+          <div class="repeatable" id="quality-editor" data-repeat="quality"></div>
+          <button type="button" class="btn btn-outline btn-small" data-add="quality">+ Добавить карточку</button>
+        </form>
+
+        <form class="admin-form" novalidate id="advantages-form" data-form="advantagesSection">
+          <h3 class="form-section-title">Секция «Преимущества»</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Надзаголовок</span><input type="text" name="kicker"></label>
+            <label class="form-group"><span>Заголовок</span><input type="text" name="title"></label>
+          </div>
+          <label class="form-group"><span>Подзаголовок</span><textarea name="subtitle" rows="2"></textarea></label>
+          <div class="repeatable" id="advantages-editor" data-repeat="advantages"></div>
+          <button type="button" class="btn btn-outline btn-small" data-add="advantages">+ Добавить карточку</button>
+        </form>
+      </section>
+
+      <section class="admin-panel hidden" id="admin-appearance">
+        <form class="admin-form appearance-form" id="appearance-form" novalidate>
+          <div class="appearance-layout">
+            <div>
+              <fieldset class="appearance-fields">
+                <legend>Палитра</legend>
+                <div class="swatch-grid">
+                  <label class="swatch"><input type="color" name="paper"><span>Фон<output data-color-value="paper"></output></span></label>
+                  <label class="swatch"><input type="color" name="ink"><span>Текст<output data-color-value="ink"></output></span></label>
+                  <label class="swatch"><input type="color" name="accent"><span>Акцент<output data-color-value="accent"></output></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="appearance-fields">
+                <legend>Компоновка</legend>
+                <div class="form-grid appearance-form-grid">
+                  <label>Типографика<select name="typography"><option value="serif">С засечками</option><option value="sans">Без засечек</option></select></label>
+                  <label>Отступы<select name="density"><option value="compact">Компактные</option><option value="normal">Стандартные</option><option value="roomy">Свободные</option></select></label>
+                  <label>Скругление<select name="corners"><option value="square">Минимальное</option><option value="soft">Мягкое</option></select></label>
+                  <label>Колонки каталога<select name="catalogColumns"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+                  <label>Фото товара<select name="imageFit"><option value="contain">Показать целиком</option><option value="cover">Заполнить кадр</option></select></label>
+                  <label>Заголовки страниц<select name="pageIntro"><option value="left">Слева</option><option value="center">По центру</option></select></label>
+                  <label>Текст первого экрана<select name="heroAlign"><option value="left">Слева</option><option value="center">По центру</option><option value="right">Справа</option></select></label>
+                  <label>Фокус фото первого экрана<select name="heroFocus"><option value="top">Верх</option><option value="center">Центр</option><option value="bottom">Низ</option></select></label>
+                </div>
+              </fieldset>
+            </div>
+            <aside class="appearance-preview" aria-labelledby="appearance-preview-title">
+              <h2 id="appearance-preview-title">Предпросмотр</h2>
+              <div id="appearance-sample" class="appearance-sample">
+                <strong data-sample-brand>BRAND</strong>
+                <h3>Продукты на каждый день</h3>
+                <p>Молочные продукты, хлеб и закуски.</p>
+                <span class="appearance-sample-button">Каталог</span>
+              </div>
+              <p id="appearance-contrast" class="contrast-note" role="status"></p>
+              <div class="appearance-links">
+                <button type="button" class="btn btn-outline" data-goto="content">Фото и тексты</button>
+                <button type="button" class="btn btn-outline" id="appearance-reset">Вернуть оформление по умолчанию</button>
+              </div>
+            </aside>
+          </div>
+          <fieldset class="appearance-fields">
+            <legend>Блоки главной</legend>
+            <ol class="appearance-order" id="appearance-order"></ol>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- Настройки -->
+      <section class="admin-panel hidden" id="admin-settings">
+        <h2>Настройки сайта</h2>
+        <p class="settings-desc">Название, контакты, соцсети, маркетплейсы и карта. Значения применяются на всех страницах сайта.</p>
+        <form class="admin-form" novalidate id="settings-form" data-form="settings">
+          <h3 class="form-section-title">Бренд</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Название бренда</span><input type="text" name="brandName" required></label>
+            <label class="form-group"><span>Буква логотипа (1–3 символа)</span><input type="text" name="brandMark" maxlength="3"></label>
+          </div>
+          <div class="form-grid">
+            <label class="form-group"><span>Email</span><input type="email" name="email" required></label>
+            <label class="form-group"><span>Телефон</span><input type="tel" name="phone" required></label>
+          </div>
+          <label class="form-group"><span>Адрес</span><input type="text" name="address" required></label>
+          <label class="form-group"><span>Режим работы</span><input type="text" name="hours" required></label>
+          <label class="form-group"><span>Короткое описание бренда (футер)</span><textarea name="description" rows="2"></textarea></label>
+          <label class="form-group"><span>Копирайт (поддерживает {year} и {brand})</span><input type="text" name="copyright"></label>
+
+          <h3 class="form-section-title">Ссылки на маркетплейсы</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>OZON</span><input type="url" name="linkOzon" placeholder="https://ozon.ru/..."></label>
+            <label class="form-group"><span>Wildberries</span><input type="url" name="linkWb"></label>
+            <label class="form-group"><span>Яндекс Маркет</span><input type="url" name="linkYm"></label>
+          </div>
+          <h3 class="form-section-title">Социальные сети</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>VK</span><input type="url" name="linkVk"></label>
+            <label class="form-group"><span>Telegram</span><input type="url" name="linkTg"></label>
+            <label class="form-group"><span>WhatsApp</span><input type="url" name="linkWa"></label>
+          </div>
+          <h3 class="form-section-title">Карта на странице контактов</h3>
+          <div class="form-grid">
+            <label class="form-group"><span>Широта</span><input type="number" name="mapLat" step="0.0001"></label>
+            <label class="form-group"><span>Долгота</span><input type="number" name="mapLng" step="0.0001"></label>
+            <label class="form-group"><span>Масштаб (1–19)</span><input type="number" name="mapZoom" min="1" max="19"></label>
+          </div>
+        </form>
+      </section>
+
+      <!-- Сообщения -->
+      <section class="admin-panel hidden" id="admin-messages">
+        <div class="admin-toolbar">
+          <h2>Сообщения с сайта</h2>
+          <button class="btn btn-outline" id="messages-refresh">Обновить</button>
+        </div>
+        <div id="messages-list" class="messages-list"></div>
+      </section>
+
+      <div class="save-bar" id="save-bar" hidden>
+        <span class="save-bar__text" id="save-bar-text">Есть несохранённые изменения</span>
+        <div class="save-bar__actions">
+          <button type="button" class="btn btn-outline" id="discard-btn">Отменить</button>
+          <button type="button" class="btn btn-primary" id="save-btn">Сохранить изменения</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Модалки -->
+  <div class="modal" id="product-modal">
+    <div class="modal-overlay" data-close="product-modal"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="product-modal">×</button>
+      <h3 id="product-modal-title">Добавить продукт</h3>
+      <form class="admin-form" novalidate id="product-form" data-modal-form="product">
+        <div class="form-grid">
+          <label class="form-group"><span>Название</span><input type="text" name="name" required></label>
+          <label class="form-group"><span>Линейка</span><select name="lineId" required></select></label>
+        </div>
+        <div class="form-grid">
+          <label class="form-group"><span>Вес / объём</span><input type="text" name="weight" placeholder="150 г"></label>
+          <label class="form-group"><span>Цена</span><input type="text" name="price" placeholder="89 ₽"></label>
+        </div>
+        <label class="form-group"><span>Описание</span><textarea name="desc" rows="3" required></textarea></label>
+        <label class="form-group"><span>Характеристики (через запятую)</span><input type="text" name="features" placeholder="Без сахара, Биоферменты"></label>
+        <label class="form-group"><span>Связанный рецепт</span><select name="recipeId"></select></label>
+        <div class="form-group image-field">
+          <span>Изображение продукта</span>
+          <div class="image-row">
+            <input type="text" name="image" placeholder="assets/img/product-p1.svg">
+            <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="modal-product-image" hidden></label>
+          </div>
+          <img class="image-preview" id="modal-product-preview" alt="">
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="isNew"> <span>Новинка (бейдж на карточке)</span></label>
+          <label class="check"><input type="checkbox" name="featured"> <span>Показывать в «Популярные продукты»</span></label>
+          <label class="check"><input type="checkbox" name="published" checked> <span>Опубликован на сайте</span></label>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить продукт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="line-modal">
+    <div class="modal-overlay" data-close="line-modal"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="line-modal">×</button>
+      <h3 id="line-modal-title">Добавить линейку</h3>
+      <form class="admin-form" novalidate id="line-form" data-modal-form="line">
+        <label class="form-group"><span>Название</span><input type="text" name="title" required></label>
+        <label class="form-group"><span>Подзаголовок</span><input type="text" name="subtitle"></label>
+        <label class="form-group"><span>Подпись кнопки-фильтра</span><input type="text" name="filterLabel" placeholder="Молочная"></label>
+        <div class="form-group image-field">
+          <span>Изображение линейки</span>
+          <div class="image-row">
+            <input type="text" name="image">
+            <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="modal-line-image" hidden></label>
+          </div>
+          <img class="image-preview" id="modal-line-preview" alt="">
+        </div>
+        <label class="check"><input type="checkbox" name="published" checked> <span>Опубликована на сайте</span></label>
+        <button type="submit" class="btn btn-primary">Сохранить линейку</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="recipe-modal">
+    <div class="modal-overlay" data-close="recipe-modal"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="recipe-modal">×</button>
+      <h3 id="recipe-modal-title">Добавить рецепт</h3>
+      <form class="admin-form" novalidate id="recipe-form" data-modal-form="recipe">
+        <label class="form-group"><span>Название</span><input type="text" name="title" required></label>
+        <div class="form-grid">
+          <label class="form-group"><span>Время</span><input type="text" name="time" placeholder="10 мин"></label>
+          <label class="form-group"><span>Сложность</span>
+            <select name="difficulty"><option value="Лёгко">Лёгко</option><option value="Средне">Средне</option><option value="Сложно">Сложно</option></select>
+          </label>
+        </div>
+        <label class="form-group"><span>Описание</span><textarea name="desc" rows="2" required></textarea></label>
+        <label class="form-group"><span>Продукты (через запятую)</span><input type="text" name="products"></label>
+        <label class="form-group"><span>История рецепта</span><textarea name="story" rows="3"></textarea></label>
+        <label class="form-group"><span>Ссылка на видео (YouTube embed)</span><input type="url" name="video" placeholder="https://www.youtube.com/embed/…"></label>
+        <label class="form-group"><span>Ингредиенты (через запятую)</span><input type="text" name="ingredients"></label>
+        <div class="form-group image-field">
+          <span>Изображение рецепта</span>
+          <div class="image-row">
+            <input type="text" name="image" placeholder="assets/img/recipe-r1.svg">
+            <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="modal-recipe-image" hidden></label>
+          </div>
+          <img class="image-preview" id="modal-recipe-preview" alt="">
+        </div>
+        <label class="check"><input type="checkbox" name="published" checked> <span>Опубликован на сайте</span></label>
+        <button type="submit" class="btn btn-primary">Сохранить рецепт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="news-modal">
+    <div class="modal-overlay" data-close="news-modal"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="news-modal">×</button>
+      <h3 id="news-modal-title">Добавить новость</h3>
+      <form class="admin-form" novalidate id="news-form" data-modal-form="news">
+        <label class="form-group"><span>Заголовок</span><input type="text" name="title" required></label>
+        <label class="form-group"><span>Дата</span><input type="text" name="date" placeholder="15 ноября 2026" required></label>
+        <label class="form-group"><span>Краткое описание</span><textarea name="desc" rows="2" required></textarea></label>
+        <label class="form-group"><span>Полный текст (абзацы через пустую строку)</span><textarea name="fullText" rows="4"></textarea></label>
+        <div class="form-group image-field">
+          <span>Изображение</span>
+          <div class="image-row">
+            <input type="text" name="image" placeholder="assets/img/news-n1.svg">
+            <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="modal-news-image" hidden></label>
+          </div>
+          <img class="image-preview" id="modal-news-preview" alt="">
+        </div>
+        <label class="check"><input type="checkbox" name="published" checked> <span>Опубликована на сайте</span></label>
+        <button type="submit" class="btn btn-primary">Сохранить новость</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="page-modal">
+    <div class="modal-overlay" data-close="page-modal"></div>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="page-modal">×</button>
+      <h3 id="page-modal-title">Изменить страницу</h3>
+      <form class="admin-form" novalidate id="page-form" data-modal-form="page">
+        <div class="form-grid">
+          <label class="form-group"><span>Название</span><input type="text" name="title" required></label>
+          <label class="form-group"><span>Пункт меню</span><input type="text" name="navLabel"></label>
+        </div>
+        <label class="form-group"><span>Путь</span><input type="text" name="path" required placeholder="about.html или page.html?slug=promo"></label>
+        <div class="form-grid">
+          <label class="form-group"><span>Заголовок H1 на странице</span><input type="text" name="heading"></label>
+          <label class="form-group"><span>Порядок в меню</span><input type="number" name="sort" min="0" max="9999"></label>
+        </div>
+        <label class="form-group"><span>Подзаголовок</span><textarea name="subtitle" rows="2"></textarea></label>
+        <label class="form-group"><span>SEO title</span><input type="text" name="metaTitle"></label>
+        <label class="form-group"><span>SEO description</span><textarea name="metaDescription" rows="2"></textarea></label>
+        <label class="form-group"><span>Текст страницы (для новых страниц; абзацы через пустую строку)</span><textarea name="body" rows="6"></textarea></label>
+        <div class="form-group image-field">
+          <span>Изображение страницы</span>
+          <div class="image-row">
+            <input type="text" name="image">
+            <label class="btn btn-small btn-outline upload-btn">Загрузить<input type="file" accept="image/*" data-upload-target="modal-page-image" hidden></label>
+          </div>
+          <img class="image-preview" id="modal-page-preview" alt="">
+        </div>
+        <label class="form-group"><span>Alt-текст изображения</span><input type="text" name="imageAlt"></label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="inNav"> <span>Показывать в меню</span></label>
+          <label class="check"><input type="checkbox" name="published" checked> <span>Опубликована</span></label>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить страницу</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
