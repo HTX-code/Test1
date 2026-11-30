@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRAND | Натуральные продукты питания</title>
+  <meta name="description" content="Натуральные продукты питания с заботой о здоровье и вкусе. Ассортимент, рецепты, где купить, история бренда.">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232e7d4f' rx='12'/%3E%3Ctext x='50' y='62' font-size='54' fill='%23fff' text-anchor='middle' font-family='Georgia, serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BRAND | Натуральные продукты питания">
+  <meta property="og:description" content="Натуральные продукты питания с заботой о здоровье и вкусе. Ассортимент, рецепты, где купить, история бренда.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BRAND",
+    "url": "https://brand.ru/",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+7-495-000-00-00", "contactType": "customer service", "availableLanguage": "Russian" }
+  }
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html" class="active">Главная</a>
+        <a href="products.html">Продукция</a>
+        <a href="about.html">О бренде</a>
+        <a href="recipes.html">Рецепты</a>
+        <a href="index.html#where">Где купить</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu"></div>
+  </header>
+
+  <main id="main-content">
+  <section class="hero" id="hero">
+    <img src="assets/img/editorial-bread.jpg" alt="Хлеб на столе пекаря" class="hero-pack" fetchpriority="high" decoding="async">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1 class="hero-title">Продукты<br>на каждый день</h1>
+        <p>Молочные продукты, хлеб и закуски.</p>
+        <div class="hero-actions">
+          <a href="products.html" class="btn btn-primary">Каталог продукции</a>
+          <a href="about.html" class="btn btn-outline">О бренде</a>
+        </div>
+        <p class="hero-caption kicker" hidden></p>
+        <p class="hero-badge" hidden></p>
+      </div>
+    </div>
+  </section>
+  <div id="home-sections">
+
+  <section class="products-preview" id="products-preview">
+    <div class="container">
+      <div class="section-head catalog-head">
+        <h2>Популярные продукты</h2><p>Выбор из каталога.</p>
+        <small class="kicker section-note" data-default-note="Наша продукция" hidden></small>
+        <a href="products.html" class="text-link">Весь каталог</a>
+      </div>
+      <div class="product-grid" id="product-grid"><!-- заполняется JS --></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-content">
+        <h2>Забота в каждом продукте</h2>
+        <p>Мы создаём натуральные продукты питания, в которые можно верить. Собственное производство, прямые поставки от фермеров и контроль качества на каждом этапе.</p>
+        <small class="kicker section-note" data-default-note="О бренде" hidden></small>
+        <div class="about-grid"></div>
+      </div>
+      <figure class="about-visual">
+        <img src="assets/img/editorial-table.jpg" alt="Блюдо со свежими ингредиентами" class="about-img" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="recipes-preview" id="recipes-preview">
+    <div class="container">
+      <div class="section-head reveal reveal-delay-1">
+        <h2>Рецепты с нашими продуктами</h2>
+        <p>Простые и вкусные идеи для всей семьи.</p>
+        <small class="kicker section-note" data-default-note="Рецепты" hidden></small>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"><!-- заполняется JS --></div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="container">
+      <div class="section-head reveal reveal-delay-1">
+        <h2>Что нового</h2>
+        <p>Последние обновления бренда и полезные материалы.</p>
+        <small class="kicker section-note" data-default-note="Новости бренда" hidden></small>
+      </div>
+      <div class="news-grid" id="news-grid"><!-- заполняется JS --></div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="container"><div class="stat-grid"></div></div>
+  </section>
+
+  <section class="where-to-buy" id="where">
+    <div class="container where-inner">
+      <div class="where-content reveal reveal-delay-1">
+        <h2>Где купить</h2>
+        <p>Наши продукты доступны в крупных розничных сетях и на торговых площадках.</p>
+        <div class="store-grid">
+          <div class="store-card reveal reveal-delay-2">
+            <div class="store-logo">OZON</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">OZON</p>
+            <a href="#" class="store-link">Заказать на OZON</a>
+          </div>
+          <div class="store-card reveal reveal-delay-3">
+            <div class="store-logo">WB</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">Wildberries</p>
+            <a href="#" class="store-link">Заказать на Wildberries</a>
+          </div>
+          <div class="store-card reveal reveal-delay-1">
+            <div class="store-logo">YM</div>
+            <p style="margin:0; font-size:0.9rem; color:var(--muted);">Яндекс Маркет</p>
+            <a href="#" class="store-link">Заказать на Яндекс Маркете</a>
+          </div>
+        </div>
+      </div>
+      <div class="where-visual reveal reveal-delay-3">
+        <div class="where-img-wrap">
+          <img src="assets/img/where-img.svg" alt="Где купить продукцию BRAND" class="where-img" loading="lazy" onerror="this.src='assets/img/product-placeholder.svg'">
+        </div>
+        <div class="where-decor"></div>
+      </div>
+    </div>
+  </section>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+        <p data-brand-description>Натуральные продукты питания с заботой о здоровье и вкусе.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="VK">VK</a>
+          <a href="#" class="social-link" aria-label="Telegram">TG</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <strong class="footer-label">Продукция</strong>
+        <a href="products.html">Каталог</a>
+        <a href="products.html">Линейки</a>
+        <a href="recipes.html">Рецепты</a>
+        <strong class="footer-label">Бренд</strong>
+        <a href="about.html">О бренде</a>
+        <a href="index.html#where">Где купить</a>
+      </div>
+      <div class="footer-contacts">
+        <strong class="footer-label">Контакты</strong>
+        <p><a href="tel:"></a></p>
+        <p><a href="mailto:"></a></p>
+        <p data-footer-address></p>
+        <p data-privacy-operator hidden></p>
+        <p><a href="/privacy.html">Политика обработки персональных данных</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2026 BRAND. Все права защищены.</div></div>
+  </footer>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

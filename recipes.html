@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рецепты | Блюда с продуктами бренда</title>
+  <meta name="description" content="Рецепты блюд с натуральными продуктами бренда. Простые и вкусные идеи для всей семьи.">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232e7d4f' rx='12'/%3E%3Ctext x='50' y='62' font-size='54' fill='%23fff' text-anchor='middle' font-family='Georgia, serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Рецепты | Блюда с продуктами бренда">
+  <meta property="og:description" content="Рецепты блюд с натуральными продуктами бренда. Простые и вкусные идеи для всей семьи.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BRAND",
+    "url": "https://brand.ru/",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+7-495-000-00-00", "contactType": "customer service", "availableLanguage": "Russian" }
+  }
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="products.html">Продукция</a>
+        <a href="about.html">О бренде</a>
+        <a href="recipes.html" class="active">Рецепты</a>
+        <a href="index.html#where">Где купить</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu"></div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <h1 class="page-title">Рецепты</h1>
+      <p class="page-sub">Простые и вкусные блюда с натуральными продуктами нашего бренда.</p>
+    </div>
+  </section>
+
+  <section class="recipes-preview">
+    <div class="container">
+      <div class="section-head reveal reveal-delay-1">
+        <span class="kicker">Рецепты</span>
+        <h2>Готовим с нашими продуктами</h2>
+        <p>Простые идеи для завтрака, обеда и перекуса.</p>
+      </div>
+      <div class="recipe-grid" id="recipe-grid"><!-- заполняется JS --></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+        <p data-brand-description>Натуральные продукты питания с заботой о здоровье и вкусе.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="VK">VK</a>
+          <a href="#" class="social-link" aria-label="Telegram">TG</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <strong class="footer-label">Продукция</strong>
+        <a href="products.html">Каталог</a>
+        <a href="products.html">Линейки</a>
+        <a href="recipes.html">Рецепты</a>
+        <strong class="footer-label">Бренд</strong>
+        <a href="about.html">О бренде</a>
+        <a href="index.html#where">Где купить</a>
+      </div>
+      <div class="footer-contacts">
+        <strong class="footer-label">Контакты</strong>
+        <p><a href="tel:"></a></p>
+        <p><a href="mailto:"></a></p>
+        <p data-footer-address></p>
+        <p data-privacy-operator hidden></p>
+        <p><a href="/privacy.html">Политика обработки персональных данных</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2026 BRAND. Все права защищены.</div></div>
+  </footer>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

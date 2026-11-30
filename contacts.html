@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты | Связаться с брендом</title>
+  <meta name="description" content="Контактная информация бренда: телефон, email, адрес, форма обратной связи.">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232e7d4f' rx='12'/%3E%3Ctext x='50' y='62' font-size='54' fill='%23fff' text-anchor='middle' font-family='Georgia, serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Контакты | Связаться с брендом">
+  <meta property="og:description" content="Контактная информация бренда: телефон, email, адрес, форма обратной связи.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BRAND",
+    "url": "https://brand.ru/",
+    "contactPoint": { "@type": "ContactPoint", "telephone": "+7-495-000-00-00", "contactType": "customer service", "availableLanguage": "Russian" }
+  }
+  </script>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="products.html">Продукция</a>
+        <a href="about.html">О бренде</a>
+        <a href="recipes.html">Рецепты</a>
+        <a href="index.html#where">Где купить</a>
+        <a href="contacts.html" class="active">Контакты</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu"></div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <h1 class="page-title">Контакты</h1>
+      <p class="page-sub">Свяжитесь с нами любым удобным способом.</p>
+    </div>
+  </section>
+
+  <section class="contacts-section">
+    <div class="container contacts-inner">
+      <div class="contacts-info reveal reveal-delay-1">
+        <h2>Контактная информация</h2>
+        <p class="section-sub">Мы всегда на связи и рады ответить на ваши вопросы.</p>
+        <div class="contact-item">
+          <div class="contact-body"><span class="contact-label">Телефон</span><span class="contact-value"><a href="tel:"></a></span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-body"><span class="contact-label">Электронная почта</span><span class="contact-value"><a href="mailto:"></a></span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-body"><span class="contact-label">Адрес офиса</span><span class="contact-value"></span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-body"><span class="contact-label">Режим работы</span><span class="contact-value"></span></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <h2>Обратная связь</h2>
+        <p id="contact-unavailable" class="contact-unavailable">Форма обратной связи сейчас недоступна. <a href="/privacy.html">Политика обработки персональных данных</a></p>
+        <form class="contact-form" id="contact-form" action="/api/contact" method="post" hidden>
+          <div class="form-group"><label for="contact-name">Имя</label><input id="contact-name" type="text" name="name" required placeholder="Иван Иванов" autocomplete="name"></div>
+          <div class="form-group"><label for="contact-email">Электронная почта</label><input id="contact-email" type="email" name="email" required placeholder="ivan@example.ru" autocomplete="email"></div>
+          <div class="form-group"><label for="contact-message">Сообщение</label><textarea id="contact-message" name="message" rows="4" required placeholder="Напишите ваш вопрос"></textarea></div>
+          <div class="contact-consent">
+            <p><a href="/privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+            <label for="contact-consent"><input id="contact-consent" type="checkbox" name="consent" autocomplete="off" required> <span>Даю согласие на обработку персональных данных для ответа на обращение.</span></label>
+            <p><a href="/consent.html" target="_blank" rel="noopener">Текст согласия</a></p>
+          </div>
+          <button type="submit" class="submit-btn">Отправить</button>
+          <div class="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="contact-map-wrap reveal reveal-delay-3">
+        <h2>Адрес на карте</h2>
+        <div id="contact-map" class="contact-map"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">B</div><span data-brand-name>BRAND</span></a>
+        <p data-brand-description>Натуральные продукты питания с заботой о здоровье и вкусе.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="VK">VK</a>
+          <a href="#" class="social-link" aria-label="Telegram">TG</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <strong class="footer-label">Продукция</strong>
+        <a href="products.html">Каталог</a>
+        <a href="products.html">Линейки</a>
+        <a href="recipes.html">Рецепты</a>
+        <strong class="footer-label">Бренд</strong>
+        <a href="about.html">О бренде</a>
+        <a href="index.html#where">Где купить</a>
+      </div>
+      <div class="footer-contacts">
+        <strong class="footer-label">Контакты</strong>
+        <p><a href="tel:"></a></p>
+        <p><a href="mailto:"></a></p>
+        <p data-footer-address></p>
+        <p data-privacy-operator hidden></p>
+        <p><a href="/privacy.html">Политика обработки персональных данных</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">© 2026 BRAND. Все права защищены.</div></div>
+  </footer>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

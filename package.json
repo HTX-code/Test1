@@ -1,0 +1,23 @@
+{
+  "name": "food-brand-site",
+  "version": "2.0.0",
+  "description": "Сайт-визитка продуктового бренда с админ-панелью и SQLite-бэкендом",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/seed.js",
+    "export": "node --disable-warning=ExperimentalWarning server/export.js",
+    "test": "node --disable-warning=ExperimentalWarning tests/smoke.test.js",
+    "test:render": "node tests/render.test.cjs",
+    "test:admin": "node tests/admin.test.cjs",
+    "test:all": "npm test && npm run test:http && npm run test:render && npm run test:admin && npm run test:privacy",
+    "test:http": "node tests/http.test.cjs",
+    "test:e2e": "node tests/e2e-browser.cjs",
+    "test:privacy": "node --disable-warning=ExperimentalWarning --test tests/privacy.test.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

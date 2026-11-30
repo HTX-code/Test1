@@ -1,0 +1,22 @@
+const pw = require('C:/Program Files/WindowsApps/[OI].Codex_26.1117.4957.0_x64__2p2nqsd0c76g0/app/resources/cua_node/bin/node_modules/playwright');
+(async () => {
+  const browser = await pw.chromium.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true, args: ['--no-sandbox'] });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 940 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  await page.goto('http://127.0.0.1:3000/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1200);
+  console.log('title:', await page.title());
+  console.log('pack visible:', await page.isVisible('#pack-3d'));
+  console.log('pack box:', JSON.stringify(await page.locator('#pack-3d').boundingBox()));
+  console.log('hero height:', JSON.stringify((await page.locator('.hero-3d').boundingBox())));
+  console.log('scrollWidth vs client:', await page.evaluate(() => document.documentElement.scrollWidth + '/' + document.documentElement.clientWidth));
+  console.log('errors:', JSON.stringify(errors));
+  await page.screenshot({ path: 'shots/hero-3d-desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(700);
+  console.log('mobile overflow:', await page.evaluate(() => document.documentElement.scrollWidth + '/' + document.documentElement.clientWidth));
+  await page.screenshot({ path: 'shots/hero-3d-mobile.png', fullPage: false });
+  await browser.close();
+})().catch(e => { console.error('FAIL', e.message); process.exit(1); });
